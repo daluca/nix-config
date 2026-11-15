@@ -25,6 +25,11 @@ let
     type = "A";
     content = secrets.hosts.shodan.ipv4-address;
   };
+  dalaran = zone_id: {
+    inherit zone_id;
+    type = "A";
+    content = "10.1.1.11";
+  };
   dns-records = {
     pocket_id = (delta primary.zone_id) // {
       name = "id.${primary.domain}";
@@ -74,6 +79,10 @@ let
       name = "rustical.${primary.domain}";
       id = "${primary.zone_id}/9752c9d09e162cf2b4eb1caf2e6b4714";
     };
+    home_assistant = dalaran primary.zone_id // {
+      name = "home-assistant.${primary.domain}";
+      id = "${primary.zone_id}/89dcea2d287428f52d87e63c0c6df0a4";
+    };
   };
 in
 {
@@ -95,6 +104,7 @@ in
     }) dns-records)
     {
       netbird.proxied = lib.mkForce false;
+      home_assistant.proxied = lib.mkForce false;
     }
   ];
 }
