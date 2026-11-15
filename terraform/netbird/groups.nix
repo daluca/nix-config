@@ -25,6 +25,10 @@ let
       name = "New Zealand";
       id = "dbsq2ojo9jd08gbfh570";
     };
+    exit_nodes = {
+      name = "Exit Nodes";
+      id = "dbst9t3o9jd2vl5fq7f0";
+    };
   };
 in
 {
@@ -38,4 +42,5 @@ in
   }) groups;
 
   data.netbird_group.all.name = "All";
+  data.netbird_group.netbird.name = "netbird";
 }

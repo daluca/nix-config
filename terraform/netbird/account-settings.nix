@@ -15,8 +15,8 @@
       peer_login_expiration_enabled = true;
       peer_login_expiration = 7 * days;
       user_approval_required = false;
-      jwt_groups_enabled = false;
+      jwt_groups_enabled = true;
       jwt_groups_claim_name = "groups";
-      jwt_allow_groups = [ ];
+      jwt_allow_groups = [ "netbird" ];
     };
 }

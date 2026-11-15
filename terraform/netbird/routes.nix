@@ -1,13 +1,14 @@
 { lib, ... }:
 let
   group = name: lib.tf.ref "netbird_group.${name}.id";
+  pocketid-group = name: lib.tf.ref "data.netbird_group.${name}.id";
   exit-nodes = {
     new_zealand = {
       enabled = true;
       description = "Exit node(s) to New Zealand";
       network_id = "New Zealand";
       groups = [
-        (group "administrators")
+        (pocketid-group "netbird")
       ];
       peer_groups = [
         (group "new_zealand")
@@ -19,7 +20,7 @@ let
       description = "Exit node(s) to The Netherlands";
       network_id = "The Netherlands";
       groups = [
-        (group "administrators")
+        (pocketid-group "netbird")
       ];
       peer_groups = [
         (group "the_netherlands")
@@ -31,7 +32,7 @@ let
       description = "Exit node(s) to The United Kingdom";
       network_id = "United Kingdom";
       groups = [
-        (group "administrators")
+        (pocketid-group "netbird")
       ];
       peer_groups = [
         (group "united_kingdom")
