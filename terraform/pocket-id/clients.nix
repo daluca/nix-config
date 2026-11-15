@@ -4,6 +4,7 @@ let
   group = name: lib.tf.ref "pocketid_group.${name}.id";
   clients = {
     jellyfin = {
+      name = "Jellyfin";
       launch_url = "https://jellyfin.${secrets.domains.general}/";
       callback_urls = [
         "https://jellyfin.${secrets.domains.general}/sso/OID/redirect/pocket-id"
@@ -18,6 +19,7 @@ let
       id = "dd711786-3745-4199-bb0e-a7a2fff38407";
     };
     netbird = {
+      name = "Netbird";
       launch_url = "https://netbird.${secrets.domains.general}/";
       callback_urls = [
         "https://netbird.${secrets.domains.general}/oauth2/callback"
@@ -31,6 +33,7 @@ let
       id = "7da8f30a-ddc3-4e4e-824b-abb16aa7cfc7";
     };
     seerr = {
+      name = "Seerr";
       launch_url = "https://request.${secrets.domains.general}/";
       callback_urls = [
         "https://request.${secrets.domains.general}/login"
@@ -42,6 +45,18 @@ let
       ];
       id = "8af61067-3122-4865-bb67-8f38927edf79";
     };
+    home_assistant = {
+      name = "Home Assistant";
+      launch_url = "https://home-assistant.${secrets.domains.general}/";
+      callback_urls = [
+        "https://home-assistant.${secrets.domains.general}/auth/oidc/callback"
+      ];
+      logout_callback_urls = [ ];
+      allowed_user_groups = [
+        (group "household")
+      ];
+      id = "e609d2d8-1fd9-45c5-ac69-a135953dc4cd";
+    };
   };
 in
 {
@@ -52,13 +67,13 @@ in
 
   resource.pocketid_client = lib.mapAttrs (name: data: {
     inherit (data)
+      name
       launch_url
       callback_urls
-      logout_callback_urls
       allowed_user_groups
       ;
-    name = lib.toSentenceCase name;
     pkce_enabled = true;
+    logout_callback_urls = if data.logout_callback_urls != [ ] then data.logout_callback_urls else null;
   }) clients;
 
   output =

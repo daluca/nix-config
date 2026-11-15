@@ -6,6 +6,8 @@ let
     netbird.id = "f262d890-219d-4b20-9f74-433099a20bd9";
     family.id = "dc0a6f8c-42ec-4cc8-8991-65caa08a0ecf";
     friends.id = "2b102383-26a3-4d16-9a1b-1b9e1f76a552";
+    household.id = "6cdfeb1e-2835-4fba-893d-bad5ff50017b";
+    home_assistant_administrator.id = "0a89095a-b1d4-4064-8294-bddf205b26af";
   };
 in
 {
