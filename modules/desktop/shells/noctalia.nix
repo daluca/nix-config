@@ -105,6 +105,9 @@
         widget.media = {
           hide_when_no_media = true;
         };
+        widget.clock = {
+          format = "%d %b - %R";
+        };
       };
     };
 
