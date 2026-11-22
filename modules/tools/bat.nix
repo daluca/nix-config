@@ -5,6 +5,10 @@
       package = pkgs.unstable.bat;
     };
 
+    home.shellAliases = {
+      cat = "bat";
+    };
+
     catppuccin.bat.enable = true;
   };
 }
