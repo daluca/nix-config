@@ -18,9 +18,7 @@
       '';
 
     home.shellAliases = {
-      qr = /* bash */ ''
-        qrrs --margin 2
-      '';
+      qr = "qrrs --margin 2";
     };
   };
 }
