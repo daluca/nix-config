@@ -17,6 +17,7 @@
     {
       config,
       lib,
+      pkgs,
       secrets,
       ...
     }:
@@ -58,7 +59,17 @@
 
       boot.loader.grub.default = lib.mkForce "0";
 
-      hardware.graphics.enable = true;
+      hardware.graphics = {
+        enable = true;
+        extraPackages = with pkgs; [
+          intel-ocl
+          intel-media-driver
+        ];
+      };
+
+      systemd.services.jellyfin.environment.LIBVA_DRIVER_NAME = "iHD";
+
+      environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
       services.sabnzbd.settings.misc.host_whitelist =
         "sabnzbd.${secrets.domains.general},localhost,127.0.0.1,${secrets.hosts.shodan.tailscale-address}";
