@@ -290,6 +290,17 @@
           };
         };
       };
+      nodev = {
+        "/var/cache/jellyfin/transcodes" = {
+          fsType = "tmpfs";
+          mountOptions = [
+            "size=16G"
+            "uid=995"
+            "gid=993"
+            "mode=0700"
+          ];
+        };
+      };
     };
   };
 
