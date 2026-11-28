@@ -1,7 +1,9 @@
 {
-  flake.nixosModules.jellyfin = { config, ... }: {
+  flake.nixosModules.jellyfin = { config, pkgs, ... }: {
     services.jellyfin = {
       enable = true;
+      # NOTE: Revert to stable once NixOS 26.11 releases
+      package = pkgs.unstable.jellyfin;
     };
 
     users.users.jellyfin.extraGroups = [
