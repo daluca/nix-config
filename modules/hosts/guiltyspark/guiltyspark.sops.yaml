@@ -21,6 +21,12 @@ newshosting.com:
   password: ENC[AES256_GCM,data:OXPguIZf6z+R0iVIN3DecjE51Ea7NMkt/uoynLMehxc=,iv:9yzVwwz0BiNdUlgkPesrOWPa8KFjle1V5QhCvEqj91k=,tag:xnqW9WmSLecpGjQs/bQAdQ==,type:str]
 netbird:
   setup-key: ENC[AES256_GCM,data:7HZtAccSeco7TOppPAHrGNH2VDFwCzjmnkI/rM43avGnAGZh,iv:47iVYdckYUACL2g2UiC1iW9QPQk0iRdQMHDyraZvo60=,tag:SKQGboRCaT9otA1HBZIfJA==,type:str]
+qbittorrent:
+  password: ENC[AES256_GCM,data:VVYVFw5PDBYjlgs0F+//v1RuLyfONfNPc6X9QdqNvVg=,iv:MZ9yr1awPRRiViRfA2JlMmw/d671p/oZ5IIUMvpTM6A=,tag:rvc3PAZJCWq/vOeS/lVlBA==,type:str]
+radarr:
+  api-key: ENC[AES256_GCM,data:88DRK38FsyXjGC57TkiMSBdf4W5mR/0c6i6W0+VNvck=,iv:PMol/8XF4g3HAwaWItc2f0XBjk3xhz/kFUGqrYrwK2Y=,tag:Nmd6dEe7+GXBATMYRTEkrg==,type:str]
+sonarr:
+  api-key: ENC[AES256_GCM,data:JlQU7xX9cZTI1jXvhVgvv+4EuS/g+kndMOmo+NliN7A=,iv:L+lDTUXoUsrKJqbE7UeCF0/ebQboucn8c4/a7RVWtNQ=,tag:aXqqj/Mq9z/s+y5p4hlvFA==,type:str]
 sops:
   age:
     - enc: |
@@ -41,7 +47,7 @@ sops:
         C6Gm3Mi7x8uj6gtSBpOnOH3wOMMGxgqhhR2AmjdUmIqbbPd2dzuekg==
         -----END AGE ENCRYPTED FILE-----
       recipient: age1hlextplau7gmc4a58ak6v6gtmtczfp829r0ve24vm0309s9gucgsr7rucm
-  lastmodified: "2026-11-08T16:51:12Z"
-  mac: ENC[AES256_GCM,data:ZWaHgK5ZTKcHLv1o/3mHPgJmTlAzhd/8k7Ipv0nGk23pC3m157VVDR3ThBn/8sbbB6NNM4MyZFQ0u1Ujjya9bjzsRxOtWNpwfON9P7QWcsiICTAL1rUDNMD4o5iIyYupNvMwlwG2N1RLaWKzuDCtgpkcpcWD82GL8MFR3cpOyLw=,iv:McHLAJAfazFGBq2AZAbVF8ukQ3CBzxZuwKvEpqTFn+Q=,tag:ePfiancXCE50Z+0yNrqnlg==,type:str]
+  lastmodified: "2026-11-29T15:07:08Z"
+  mac: ENC[AES256_GCM,data:qh6qCXcZdPxVRzugU3u9h8ZyQ/O8UL6wQKspnlDd9Z7K7fMUU66iUZbUoduHKXuyVZcT0Rb0f54yFKbCTcUFxJDF9UspCHgFLVb2teGtoWVDz80NNbvCttsktax5HfvSWr6POJbxT2yKKEVv2Is1bs6vNv5sqiReKG81Ngr3K3I=,iv:4V9R7mabJ4Y/Ksi/yNP+1mvvsdEHuyo/i4ZYxJz2g84=,tag:MgDEghY5odihlDY7yLjw3g==,type:str]
   unencrypted_suffix: _unencrypted
   version: 3.13.3
