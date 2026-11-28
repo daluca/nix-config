@@ -61,9 +61,6 @@
 
       environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
-      services.sabnzbd.settings.misc.host_whitelist =
-        "sabnzbd.${secrets.domains.general},localhost,127.0.0.1,${secrets.hosts.shodan.tailscale-address}";
-
       security.acme.certs.${secrets.domains.general}.domain = "*.${secrets.domains.general}";
 
       services.nginx.virtualHosts =

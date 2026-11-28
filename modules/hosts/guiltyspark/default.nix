@@ -43,9 +43,6 @@ in
     # TODO: Remove in 26.11 as it will be the new default
     boot.zfs.forceImportRoot = false;
 
-    services.sabnzbd.settings.misc.host_whitelist =
-      "sabnzbd.${secrets.domains.parents},localhost,127.0.0.1,${secrets.hosts.guiltyspark.tailscale-address}";
-
     networking = {
       hostName = "guiltyspark";
       hostId = "5c9bd4a2";
