@@ -144,12 +144,6 @@ in
             proxyPass = "http://127.0.0.1:${toString config.services.qbittorrent.webuiPort}";
           };
         };
-
-        "tunarr.${secrets.domains.parents}" = tls // {
-          locations."/" = {
-            proxyPass = "http://127.0.0.1:${toString config.services.tunarr.port}";
-          };
-        };
       };
 
     services.cloudflare-dyndns = {

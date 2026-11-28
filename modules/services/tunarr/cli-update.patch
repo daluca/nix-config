@@ -1,0 +1,13 @@
+diff --git a/server/src/cli/settings/settingsUpdateCommand.ts b/server/src/cli/settings/settingsUpdateCommand.ts
+index e3cbd292..212fb4d4 100644
+--- a/server/src/cli/settings/settingsUpdateCommand.ts
++++ b/server/src/cli/settings/settingsUpdateCommand.ts
+@@ -49,6 +49,8 @@ export const SettingsUpdateCommand: CommandModule<
+       );
+     } catch (e) {
+       console.error(e);
++      process.exit(1);
+     }
++    process.exit(0);
+   },
+ };
