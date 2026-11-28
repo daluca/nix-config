@@ -196,6 +196,7 @@
               (shodan "prowlarr")
               (shodan "sabnzbd")
               (shodan "qbittorrent")
+              (shodan "tunarr")
               (guiltyspark "sabnzbd")
               (guiltyspark "radarr")
               (guiltyspark "sonarr")
