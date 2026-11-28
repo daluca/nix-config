@@ -43,7 +43,6 @@
         opendeck
         devices-audioTechnicaATHM50xBT2
         tailscale-client
-        netbird-client
         niri
       ];
 

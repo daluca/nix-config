@@ -30,7 +30,6 @@
           hetzner-online-intel
           media-server
           tailscale-server
-          netbird-client
           impermanence-grub
           remote-unlocking
           grub

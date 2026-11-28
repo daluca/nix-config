@@ -30,6 +30,7 @@ in
           nix-cache
           deployment-options
           catppuccin
+          netbird-client
         ];
 
       home-manager.users.daluca.imports = with self.homeModules; [
