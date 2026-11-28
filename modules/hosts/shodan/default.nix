@@ -287,6 +287,15 @@
             "mode=0700"
           ];
         };
+        "/var/lib/tunarr/streams" = {
+          fsType = "tmpfs";
+          mountOptions = [
+            "size=4G"
+            "uid=991"
+            "gid=990"
+            "mode=0700"
+          ];
+        };
       };
     };
   };
