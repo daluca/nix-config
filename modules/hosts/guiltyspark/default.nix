@@ -22,21 +22,13 @@ in
         nixos-hardware.nixosModules.common-cpu-intel
         diskoConfigurations.guiltyspark
         server
-        users-starr
+        media-server
         users-remotebuild
-        nginx
         grub
         tailscale-server
-        jellyfin
-        seerr
-        sonarr
-        radarr
-        prowlarr
-        sabnzbd
         cockpit
         plex
         jellyplex-watched
-        tunarr
         netbird-client
       ];
 

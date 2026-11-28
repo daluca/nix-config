@@ -28,21 +28,12 @@
         [
           diskoConfigurations.shodan
           hetzner-online-intel
-          users-starr
-          nginx
+          media-server
           tailscale-server
           netbird-client
           impermanence-grub
           remote-unlocking
           grub
-          jellyfin
-          seerr
-          sonarr
-          radarr
-          prowlarr
-          configarr
-          sabnzbd
-          qbittorrent
         ];
 
       sops.defaultSopsFile = ./shodan.sops.yaml;
