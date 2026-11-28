@@ -49,6 +49,12 @@
 
       boot.loader.grub.default = lib.mkForce "0";
 
+      services.jellyfin.hardwareAcceleration = {
+        enable = true;
+        type = "vaapi";
+        device = "/dev/dri/renderD128";
+      };
+
       hardware.graphics = {
         enable = true;
         extraPackages = with pkgs; [
