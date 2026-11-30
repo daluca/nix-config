@@ -6,10 +6,6 @@
       package = pkgs.unstable.jellyfin;
     };
 
-    users.users.jellyfin.extraGroups = [
-      "render"
-    ];
-
     systemd.tmpfiles.rules = [
       "d /storage/media 0775 root starr -"
       "d /storage/media/tv 0775 root starr -"

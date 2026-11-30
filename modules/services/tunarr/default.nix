@@ -150,6 +150,17 @@
           default = "/var/lib/tunarr";
           description = "Appdata location for database and settings files";
         };
+
+        hardwareAcceleration = {
+          enable = mkEnableOption "hardware acceleration for video streams";
+
+          device = mkOption {
+            type = types.nullOr types.path;
+            default = null;
+            example = "/dev/dri/renderD128";
+            description = "Path to the hardware acceleration device that Tunarr should use";
+          };
+        };
       };
 
       config = lib.mkIf cfg.enable {
@@ -168,6 +179,7 @@
             ExecStop = "${lib.getExe' pkgs.procps "pkill"} -INT ${lib.getExe cfg.package}";
             KillMode = "process";
             PermissionsStartOnly = false;
+            DeviceAllow = lib.mkIf cfg.hardwareAcceleration.enable [ "${cfg.hardwareAcceleration.device} rw" ];
             ExecStartPre =
               let
                 preStartScript = pkgs.writeScript "tunarr-pre-start" /* bash */ ''
@@ -218,10 +230,6 @@
       ];
 
       services.tunarr.enable = true;
-
-      users.users.tunarr.extraGroups = [
-        "render"
-      ];
 
       services.nginx.virtualHosts."tunarr.${secrets.domains.primary}" = {
         forceSSL = true;

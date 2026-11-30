@@ -51,7 +51,12 @@
 
       services.jellyfin.hardwareAcceleration = {
         enable = true;
+        device = "/dev/dri/renderD128";
         type = "vaapi";
+      };
+
+      services.tunarr.hardwareAcceleration = {
+        enable = true;
         device = "/dev/dri/renderD128";
       };
 
