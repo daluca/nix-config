@@ -18,12 +18,12 @@
       {
         inherit (jellyfin) user group;
         directory = jellyfin.dataDir;
-        mode = "0600";
+        mode = "0700";
       }
       {
         inherit (jellyfin) user group;
         directory = jellyfin.cacheDir;
-        mode = "0600";
+        mode = "0700";
       }
     ];
   };
