@@ -601,7 +601,7 @@
               name = "Cricinfo";
               tags = [ "sports" ];
               keyword = "cric";
-              url = "https://www.espncricinfo.com/";
+              url = "https://www.cricinfo.com/";
             }
             {
               name = "Nextcloud";
