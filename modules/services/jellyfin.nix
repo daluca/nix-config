@@ -1,9 +1,7 @@
 {
-  flake.nixosModules.jellyfin = { config, pkgs, ... }: {
+  flake.nixosModules.jellyfin = { config, ... }: {
     services.jellyfin = {
       enable = true;
-      # NOTE: Revert to stable once NixOS 26.11 releases
-      package = pkgs.unstable.jellyfin;
     };
 
     systemd.tmpfiles.rules = [

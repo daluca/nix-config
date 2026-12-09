@@ -1,9 +1,7 @@
 {
-  flake.nixosModules.atuin = { config, pkgs, ... }: {
+  flake.nixosModules.atuin = { config, ... }: {
     services.atuin = {
       enable = true;
-      # TODO: Revert to stable in NixOS 26.11
-      package = pkgs.unstable.atuin;
       openRegistration = false;
     };
 
@@ -24,15 +22,13 @@
   flake.homeModules.atuin =
     {
       config,
-      pkgs,
+      lib,
       secrets,
       ...
     }:
     {
       programs.atuin = {
         enable = true;
-        # TODO: Revert to stable in NixOS 26.11
-        package = pkgs.unstable.atuin;
         enableBashIntegration = false;
         daemon.enable = true;
         settings = {
@@ -54,6 +50,8 @@
       sops.secrets."atuin/key" = { };
 
       catppuccin.atuin.enable = true;
+
+      programs.fzf.historyWidget.command = lib.mkForce "";
 
       programs.ghostty.settings = {
         keybind = [

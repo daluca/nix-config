@@ -58,7 +58,6 @@
 
   flake.overlays.netbird =
     _final: prev:
-    # TODO: Remove once NixOS 26.11 is released
     withSystem prev.stdenv.hostPlatform.system (
       { inputs', ... }: {
         netbird-combined =
@@ -149,17 +148,11 @@
       ...
     }:
     {
-      # TODO: Remove once upgrading to NixOS 26.11
-      disabledModules = [
-        "services/networking/netbird/dashboard.nix"
-      ];
-
       imports =
         with inputs;
         with self.nixosModules;
         [
           netbird-options
-          (nixpkgs-unstable + "/nixos/modules/services/networking/netbird/dashboard.nix")
         ];
 
       services.netbird.server.dashboard = rec {

@@ -116,7 +116,7 @@
 
                 jj git push --revisions "''${REVSET}" "''${POSITIONAL_ARGS[@]}"
               '';
-              ui = command (lib.getExe pkgs.unstable.jjui);
+              ui = command (lib.getExe pkgs.jjui);
             };
           remotes.origin.auto-track-created-bookmarks = "*";
           remotes.upstream.auto-track-bookmarks = "regex:main|master";

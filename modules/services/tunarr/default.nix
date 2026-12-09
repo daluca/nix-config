@@ -78,7 +78,7 @@
           makeWrapper ${lib.getExe nodejs_22} $out/bin/tunarr \
             --add-flags $out/lib/tunarr/bundle.cjs \
             --prefix PATH : ${lib.makeBinPath [ ffmpeg ]} \
-            --set-default TUNARR_MEILISEARCH_PATH ${lib.getExe unstable.meilisearch} \
+            --set-default TUNARR_MEILISEARCH_PATH ${lib.getExe meilisearch} \
             --set-default NODE_ENV production
 
           runHook postInstall
@@ -87,9 +87,7 @@
         doCheck = false;
 
         passthru = {
-          inherit ffmpeg;
-          # NOTE: Revert to stable version when 26.11 is released
-          inherit (unstable) meilisearch;
+          inherit ffmpeg meilisearch;
         };
 
         meta = with lib; {
