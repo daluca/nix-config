@@ -82,7 +82,6 @@
     imports = with self.homeModules; [
       vscodiumExtensions-bash
       vscodiumExtensions-editorconfig
-      vscodiumExtensions-materialIconTheme
       vscodiumExtensions-pdf
       vscodiumExtensions-pets
       vscodiumExtensions-typos
