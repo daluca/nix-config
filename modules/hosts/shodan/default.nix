@@ -47,7 +47,7 @@
         "germany"
       ];
 
-      deploy.ipv4-address = secrets.hosts.shodan.tailscale-address;
+      deploy.ipv4-address = "10.47.242.113";
 
       boot.loader.grub.default = lib.mkForce "0";
 

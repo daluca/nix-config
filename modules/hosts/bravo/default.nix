@@ -46,7 +46,7 @@
         "germany"
       ];
 
-      deploy.ipv4-address = "10.2.1.2";
+      deploy.ipv4-address = "10.47.164.183";
 
       services.ntfy-sh.settings.base-url = "https://ntfy.${secrets.domains.cloud}";
 

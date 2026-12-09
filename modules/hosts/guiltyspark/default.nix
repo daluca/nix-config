@@ -39,7 +39,7 @@
       "new-zealand"
     ];
 
-    deploy.ipv4-address = "192.168.10.20";
+    deploy.ipv4-address = "10.47.35.40";
 
     networking = {
       hostName = "guiltyspark";
