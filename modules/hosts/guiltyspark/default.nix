@@ -31,7 +31,6 @@
         cockpit
         plex
         jellyplex-watched
-        netbird-client
       ];
 
     sops.defaultSopsFile = ./guiltyspark.sops.yaml;
