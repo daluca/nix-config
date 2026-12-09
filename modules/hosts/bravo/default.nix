@@ -5,7 +5,7 @@
     let
       secrets = fromTOML (builtins.readFile ../../../secrets/secrets.toml);
     in
-    inputs.nixos-raspberrypi.lib.nixosSystem {
+    inputs.nixpkgs.lib.nixosSystem {
       system = "aarch64-linux";
       specialArgs = { inherit secrets; };
       modules = with self.nixosModules; [
