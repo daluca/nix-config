@@ -2,14 +2,14 @@
   description = "Personal NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixos-hardware.url = "github:nixos/nixos-hardware";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     impermanence.url = "github:nix-community/impermanence";
@@ -36,7 +36,7 @@
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
     nix-vscode-extensions.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-    catppuccin.url = "github:catppuccin/nix/v26.05";
+    catppuccin.url = "github:catppuccin/nix/v26.11";
     catppuccin.inputs.nixpkgs.follows = "nixpkgs";
 
     nixvim-config.url = "github:daluca/nixvim-config";
@@ -58,7 +58,7 @@
     proton-ge.url = "github:daluca/proton-ge-overlay";
     proton-ge.inputs.nixpkgs.follows = "nixpkgs";
 
-    colmena.url = "github:nix-community/colmena/v0.5.0";
+    colmena.url = "github:nix-community/colmena/v0.6.0";
     colmena.inputs.nixpkgs.follows = "nixpkgs-unstable";
     colmena.inputs.stable.follows = "nixpkgs";
 
@@ -72,8 +72,8 @@
     nix-monitored.url = "github:ners/nix-monitored";
     nix-monitored.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-    hister.url = "github:asciimoo/hister/v0.20.0";
-    hister.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    nogon.url = "github:asciimoo/nogon/v0.22.0";
+    nogon.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     opendeck-nix.url = "github:kitt3120/opendeck-nix";
     opendeck-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -82,7 +82,7 @@
     niri.inputs.nixpkgs.follows = "nixpkgs-unstable";
     niri.inputs.nixpkgs-stable.follows = "nixpkgs";
 
-    noctalia.url = "github:noctalia-dev/noctalia/v5.2.1";
+    noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
     noctalia.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     terranix.url = "github:terranix/terranix";

@@ -107,7 +107,7 @@
 
     boot.loader.grub.useOSProber = lib.mkForce true;
 
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 
   flake.nixosModules.artemis-hardware-configuration =

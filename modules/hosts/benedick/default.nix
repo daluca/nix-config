@@ -98,7 +98,7 @@
       umount /btrfs_tmp
     '';
 
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 
   flake.diskoConfigurations.benedick = {

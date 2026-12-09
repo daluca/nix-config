@@ -163,7 +163,7 @@
 
       host.network.interface = "enp0s31f6";
 
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
     };
 
   flake.diskoConfigurations.shodan = {
