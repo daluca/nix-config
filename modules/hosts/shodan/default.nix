@@ -3,7 +3,9 @@
 {
   flake.nixosConfigurations.shodan =
     let
-      secrets = fromTOML (builtins.readFile ../../../secrets/secrets.toml);
+      secrets = inputs.nixpkgs.lib.recursiveUpdate (fromTOML (builtins.readFile ../../../secrets/secrets.toml)) (
+        fromTOML (builtins.readFile ./secrets.toml)
+      );
     in
     inputs.nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -72,11 +74,11 @@
 
       environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
-      security.acme.certs.${secrets.domains.general}.domain = "*.${secrets.domains.general}";
+      security.acme.certs.${secrets.domains.primary}.domain = "*.${secrets.domains.primary}";
 
       services.nginx.virtualHosts =
         let
-          cert = config.security.acme.certs.${secrets.domains.general};
+          cert = config.security.acme.certs.${secrets.domains.primary};
           sslCertificate = "${cert.directory}/fullchain.pem";
           sslCertificateKey = "${cert.directory}/key.pem";
           sslTrustedCertificate = "${cert.directory}/chain.pem";
@@ -87,7 +89,7 @@
         in
         with config.services;
         {
-          "jellyfin.${secrets.domains.general}" = tls // {
+          "jellyfin.${secrets.domains.primary}" = tls // {
             extraConfig = /* nginx */ ''
               client_max_body_size 20M;
               add_header X-Content-Type-Options "nosniff";
@@ -112,43 +114,43 @@
               };
           };
 
-          "request.${secrets.domains.general}" = tls // {
+          "request.${secrets.domains.primary}" = tls // {
             locations."/" = {
               proxyPass = "http://127.0.0.1:5055";
             };
           };
 
-          "requests.${secrets.domains.general}" = tls // {
+          "requests.${secrets.domains.primary}" = tls // {
             locations."/".return = ''
-              301 $scheme://request.${secrets.domains.general}$request_uri
+              301 $scheme://request.${secrets.domains.primary}$request_uri
             '';
           };
 
-          "sonarr.${secrets.domains.general}" = tls // {
+          "sonarr.${secrets.domains.primary}" = tls // {
             locations."/" = {
               proxyPass = "http://127.0.0.1:${toString sonarr.settings.server.port}";
             };
           };
 
-          "radarr.${secrets.domains.general}" = tls // {
+          "radarr.${secrets.domains.primary}" = tls // {
             locations."/" = {
               proxyPass = "http://127.0.0.1:${toString radarr.settings.server.port}";
             };
           };
 
-          "prowlarr.${secrets.domains.general}" = tls // {
+          "prowlarr.${secrets.domains.primary}" = tls // {
             locations."/" = {
               proxyPass = "http://127.0.0.1:${toString prowlarr.settings.server.port}";
             };
           };
 
-          "sabnzbd.${secrets.domains.general}" = tls // {
+          "sabnzbd.${secrets.domains.primary}" = tls // {
             locations."/" = {
               proxyPass = "http://127.0.0.1:${toString sabnzbd.settings.misc.port}";
             };
           };
 
-          "qbittorrent.${secrets.domains.general}" = tls // {
+          "qbittorrent.${secrets.domains.primary}" = tls // {
             locations."/" = {
               proxyPass = "http://127.0.0.1:${toString qbittorrent.webuiPort}";
             };

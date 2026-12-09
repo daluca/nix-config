@@ -1,17 +1,19 @@
 { self, inputs, ... }:
-let
-  secrets =
-    fromTOML (builtins.readFile ../../../secrets/secrets.toml)
-    // fromTOML (builtins.readFile ./secrets.toml);
-in
+
 {
-  flake.nixosConfigurations.guiltyspark = inputs.nixpkgs.lib.nixosSystem {
-    system = "x86_64-linux";
-    specialArgs = { inherit secrets; };
-    modules = with self.nixosModules; [
-      guiltyspark
-    ];
-  };
+  flake.nixosConfigurations.guiltyspark =
+    let
+      secrets = inputs.nixpkgs.lib.recursiveUpdate (fromTOML (builtins.readFile ../../../secrets/secrets.toml)) (
+        fromTOML (builtins.readFile ./secrets.toml)
+      );
+    in
+    inputs.nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit secrets; };
+      modules = with self.nixosModules; [
+        guiltyspark
+      ];
+    };
 
   flake.nixosModules.guiltyspark = { config, secrets, ... }: {
     imports =
@@ -58,11 +60,11 @@ in
       ip rule add to 192.168.10.0/24 priority 2500 lookup main || true
     '';
 
-    security.acme.certs.${secrets.domains.parents}.domain = "*.${secrets.domains.parents}";
+    security.acme.certs.${secrets.domains.primary}.domain = "*.${secrets.domains.primary}";
 
     services.nginx.virtualHosts =
       let
-        cert = config.security.acme.certs.${secrets.domains.parents};
+        cert = config.security.acme.certs.${secrets.domains.primary};
         sslCertificate = "${cert.directory}/fullchain.pem";
         sslCertificateKey = "${cert.directory}/key.pem";
         sslTrustedCertificate = "${cert.directory}/chain.pem";
@@ -72,7 +74,7 @@ in
         };
       in
       {
-        "jellyfin.${secrets.domains.parents}" = tls // {
+        "jellyfin.${secrets.domains.primary}" = tls // {
           extraConfig = /* nginx */ ''
             client_max_body_size 20M;
             add_header X-Content-Type-Options "nosniff";
@@ -97,49 +99,49 @@ in
             };
         };
 
-        "plex.${secrets.domains.parents}" = tls // {
+        "plex.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:32400";
           };
         };
 
-        "request.${secrets.domains.parents}" = tls // {
+        "request.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:5055";
           };
         };
 
-        "requests.${secrets.domains.parents}" = tls // {
+        "requests.${secrets.domains.primary}" = tls // {
           locations."/".return = ''
-            301 $scheme://request.${secrets.domains.parents}$request_uri
+            301 $scheme://request.${secrets.domains.primary}$request_uri
           '';
         };
 
-        "sonarr.${secrets.domains.parents}" = tls // {
+        "sonarr.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:8989";
           };
         };
 
-        "radarr.${secrets.domains.parents}" = tls // {
+        "radarr.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:7878";
           };
         };
 
-        "prowlarr.${secrets.domains.parents}" = tls // {
+        "prowlarr.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:9696";
           };
         };
 
-        "sabnzbd.${secrets.domains.parents}" = tls // {
+        "sabnzbd.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:8080";
           };
         };
 
-        "qbittorrent.${secrets.domains.parents}" = tls // {
+        "qbittorrent.${secrets.domains.primary}" = tls // {
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString config.services.qbittorrent.webuiPort}";
           };
@@ -151,7 +153,7 @@ in
       proxied = true;
       apiTokenFile = config.sops.secrets."cloudflare/api-token".path;
       domains = [
-        secrets.domains.parents
+        secrets.domains.primary
       ];
     };
 
