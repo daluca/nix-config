@@ -83,7 +83,6 @@
       ];
 
       services.adguardhome = {
-        port = 80;
         openFirewall = true;
         settings = {
           dns = {
@@ -184,8 +183,6 @@
     ];
 
     services.adguardhome = {
-      port = lib.mkForce 3000;
-      openFirewall = lib.mkForce true;
       settings = {
         dns = {
           bind_hosts = lib.mkForce [
@@ -210,7 +207,6 @@
     ];
 
     services.adguardhome = {
-      port = 80;
       openFirewall = true;
       settings = {
         dns = {
