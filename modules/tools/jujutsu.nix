@@ -192,6 +192,21 @@
         ];
       };
 
+      programs.starship = {
+        extraPackages = with pkgs; [
+          jj-starship
+        ];
+        settings = {
+          custom.jj = {
+            when = "${lib.getExe pkgs.jj-starship} detect";
+            shell = [ "jj-starship" ];
+            format = "$output ";
+          };
+          git_branch.disabled = true;
+          git_status.disabled = true;
+        };
+      };
+
       home.persistence.home.directories = [
         ".config/jj/repos"
       ];

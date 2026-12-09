@@ -3,6 +3,7 @@
     programs.starship = {
       enable = true;
       enableBashIntegration = false;
+      validateFiles.config = true;
       settings = {
         format = lib.concatStringsSep "" [
           "$directory"
