@@ -43,8 +43,8 @@ let
       name = "atuin.${primary.domain}";
       id = "${primary.zone_id}/4be0b112a28b86094ad794a1a0769c1d";
     };
-    hister = charlie primary.zone_id // {
-      name = "hister.${primary.domain}";
+    nogon = charlie primary.zone_id // {
+      name = "nogon.${primary.domain}";
       id = "${primary.zone_id}/10233ce3ff721cefac9f46f9298d3299";
     };
     jellyfin = shodan primary.zone_id // {

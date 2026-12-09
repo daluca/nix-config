@@ -5,16 +5,16 @@
     { inputs', lib, ... }:
     {
       packages = with inputs'.nur.legacyPackages.repos.rycee.firefox-addons; {
-        hister = buildFirefoxXpiAddon rec {
-          pname = "hister-extension";
+        nogon = buildFirefoxXpiAddon rec {
+          pname = "nogon-extension";
           version = "0.28.0";
 
           addonId = "{f0bda7ce-0cda-42dc-9ea8-126b20fed280}";
-          url = "https://addons.mozilla.org/firefox/downloads/file/4934117/hister-${version}.xpi";
+          url = "https://addons.mozilla.org/firefox/downloads/file/4934117/nogon-${version}.xpi";
           sha256 = "sha256-PIXN+9Mt0AsKWUU6WgFa127UsOonB5y62hrtkuSesOM=";
 
           meta = with lib; {
-            homepage = "https://github.com/asciimoo/hister";
+            homepage = "https://github.com/asciimoo/nogon";
             description = "Your own search engine";
             license = licenses.agpl3Only;
             platforms = platforms.all;
@@ -31,7 +31,7 @@
           with inputs'.nur.legacyPackages.repos.rycee;
           firefox-addons
           // {
-            inherit (self'.packages) hister;
+            inherit (self'.packages) nogon;
             # bypass-paywalls-clean = firefox-addons.bypass-paywalls-clean.overrideAttrs (_oldAttrs: rec {
             #   version = "4.4.5.6";
 
@@ -123,8 +123,8 @@
             install_url = "file://${libredirect}/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/${libredirect.addonId}.xpi";
             installation_mode = "force_installed";
           };
-          ${hister.addonId} = {
-            install_url = "file://${hister}/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/${hister.addonId}.xpi";
+          ${nogon.addonId} = {
+            install_url = "file://${nogon}/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/${nogon.addonId}.xpi";
             installation_mode = "force_installed";
           };
         };
@@ -174,10 +174,10 @@
         isDefault = true;
         search = {
           force = true;
-          default = "Hister";
-          privateDefault = "Hister";
+          default = "Nogon";
+          privateDefault = "Nogon";
           order = [
-            "Hister"
+            "Nogon"
             "Kagi"
             "Brave"
             "Nix Packages"
@@ -196,10 +196,10 @@
             "wikipedia"
           ];
           engines = {
-            "Hister" = {
+            "Nogon" = {
               urls = [
                 {
-                  template = "https://hister.daluca.nz/";
+                  template = "https://nogon.daluca.nz/";
                   params = [
                     {
                       name = "q";
@@ -209,12 +209,11 @@
                 }
               ];
               icon = pkgs.fetchurl {
-                url = "https://raw.githubusercontent.com/asciimoo/hister/refs/heads/master/webui/ext/assets/logo.png";
+                url = "https://raw.githubusercontent.com/asciimoo/nogon/refs/heads/master/webui/ext/assets/logo.png";
                 hash = "sha256-IbSU/VtlY++bmrzPbDS8esh+3HTvYb56FhgK2WxGgHY=";
               };
               definedAliases = [
-                "@hister"
-                "@h"
+                "@nogon"
               ];
             };
             "Kagi" = {

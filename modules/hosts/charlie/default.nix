@@ -22,7 +22,7 @@
         hetzner-cloud-x86
         users-remotebuild
         nginx
-        hister
+        nogon
         remote-unlocking-dhcp
         impermanence-grub
         rustical
@@ -40,9 +40,9 @@
 
     deploy.ipv4-address = secrets.hosts.charlie.ipv4-address;
 
-    services.hister.settings = {
+    services.nogon.settings = {
       server = {
-        base_url = "https://hister.${secrets.domains.general}";
+        base_url = "https://nogon.${secrets.domains.general}";
       };
     };
 
@@ -66,12 +66,12 @@
       in
       with config.services;
       {
-        "hister.${secrets.domains.general}" = tls // {
+        "nogon.${secrets.domains.general}" = tls // {
           http2 = true;
           http3 = true;
           quic = true;
           locations."/" = {
-            proxyPass = "http://127.0.0.1:${toString hister.port}";
+            proxyPass = "http://127.0.0.1:${toString nogon.port}";
             proxyWebsockets = true;
             extraConfig = /* nginx */ ''
               gzip off;

@@ -11,8 +11,8 @@ cloudflare:
 pocket-id:
   encryption-key: ENC[AES256_GCM,data:EiovP1Pxok2ABhDu/NSQD/ypcGGTn0TwbR7q1/XU/j3yOr96QcGo26L1TKQ=,iv:oUqAtWhXDRBot7W/HDhvurgnc06Sal6UK+rJoRbf04E=,tag:ieK4IP4mx9BIwbizWb02Lg==,type:str]
   smtp-password: ENC[AES256_GCM,data:ou5KomQv7h4pNxEMv7Eiag==,iv:6lrIZTlcwoj8pBZLI1mhn0gO1L3JmFEwPEBYyaqzejw=,tag:RDOYdMbSCw7QmMNl6+RUgQ==,type:str]
-hister:
-  access-token: ENC[AES256_GCM,data:JkWVPkXvTtjBCj6IEt8p9TLeGhHtrbGRd6BLPwkgAo3ZKR/YuXIhCwL2XKwhayjmmeciATpfqJmhFZHdjJ/Z3A==,iv:ItKawl6mqZZTXVHoyN/5YNKFnCrJ+VYS7WxTRmYLtJU=,tag:TDdoOJwZYdtGbw9wkyAZpA==,type:str]
+nogon:
+  access-token: ENC[AES256_GCM,data:Fggba3s6gEsc66Pre26tjsbqDGqNPbB4KCi2by67XrdhOWApH0iu5SA45y3J9TaKDWB14W+30GMDrJD8l+lsKg==,iv:4QCakqU7iUeAKWjMb+02n8UAnNOKX3UuwHxfJ/3vg20=,tag:e4citnY+X4szqDCBleKcrw==,type:str]
 netbird:
   setup-key: ENC[AES256_GCM,data:08ypwSQlhKG8OFNz5cb8EF0eAct+XUjM0kvOVVviA6ZPwCmv,iv:PHebwJZq68rc/moxsuAaN+gT8S01MwPsJSrhOsiERyE=,tag:xHpX0dqkqQVuOLwN+H3QDQ==,type:str]
 sops:
