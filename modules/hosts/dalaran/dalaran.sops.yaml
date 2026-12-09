@@ -6,7 +6,7 @@ attic:
 paperless:
   superuser-password: ENC[AES256_GCM,data:k60jXSQ/1UT3kiDyvYodSjiw+Ds+FcccMNm2c45PSto=,iv:DOz5arlYS4g+0vQFWtO5Lnvo15FTCh6W9+fL08N4Jas=,tag:/FtQ59kFquzNbQKFQz4ORg==,type:str]
 cloudflare:
-  api-token: ENC[AES256_GCM,data:x8NBh8AC6NdhgowR2J++qgJTI1oaaamK2SmqmRtqX7s854X6PWrCiw==,iv:N0qmw64AMbLJo4ABYsJNTKrEPlINXRdCf7Asi9A6Foc=,tag:XbzICqVt/tYOslzXANKonA==,type:str]
+  api-token: ENC[AES256_GCM,data:F1VtLccYouZzpNjdG/GP977eO6ZRx43A3TNRGpF/8X6vyPtY6K8UEH43mlabz23rv91NMbQ=,iv:vhMe5szMXgKfjUTCd8oQDdAdi0I8n0Nw4QvJVwh9C0s=,tag:P5zcJR0ja1Z54yInx5fg7g==,type:str]
 firefly-iii:
   app.key: ENC[AES256_GCM,data:d58CDRrM4xykGQahWTxq/vedoXxWBJvamMpkyyuOuU5Y4OZM8tpYUWrTf0PaAAwbMbiv,iv:O6TJbx6TTC1Sbir7JXi/JRSWLx9yQOTqZAbAS8XBaVk=,tag:EVVMwVZCthNqddFWEWRQpA==,type:str]
 ntfy:
@@ -33,7 +33,7 @@ sops:
         9k/GBNgoz/KF54hSR4AD3Ngm42509w7GWapnoj1QfB5b+P83zYl/kA==
         -----END AGE ENCRYPTED FILE-----
       recipient: age13n7tntegd6zw8ne0n4at2zlxz425xptlwsceu36tg7tw56f8upcssr4u8u
-  lastmodified: "2026-11-08T16:22:10Z"
-  mac: ENC[AES256_GCM,data:wj24pAEBB0KYIZzwqB090XfMackBmq85jZXPvUIuOftrEZA/FbwG8c7AJ4CR0l+yy52VbDzao1RxWs+zsO4CcNjvsAn2/O6+CLnO1WPp6mgax95psHR1nYxeKUCmDjy8kAkpHHd18TTns9oHEYX5HlgekF3jKKlUw5iC/H1GG6A=,iv:8KhTSzWx+uE06RdSp0Vza1AfOCqaMyeiIBlaF20qA6k=,tag:Kfxw1JqALQbCJD3l/NJ1uw==,type:str]
+  lastmodified: "2026-12-12T15:45:03Z"
+  mac: ENC[AES256_GCM,data:B2bT7cRpRwk9oxpxChhAoq0Vt748k6KUCDfmPB5zZuGJJd+fG/OEtjKR94vzL5fBXfFQ7LtZOQvvHSQKr9omMxT2nJesLZ93duLQ+zi/RvFGuaGbDh0XOd68kEdMmYfeL23a+rwSYLGOi/89OFKG/aFT+KSXiVI18KTmSc9R4IY=,iv:DspU+E6RHGrlwYUytSYY+9vn0zUmIYCjNCEuF67H03E=,tag:Tf68N0MR/mVCwNgb2z9DwA==,type:str]
   unencrypted_suffix: _unencrypted
   version: 3.13.3
