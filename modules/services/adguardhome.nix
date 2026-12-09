@@ -116,22 +116,27 @@
               dalaran = subdomain: {
                 domain = "${subdomain}.${secrets.domains.general}";
                 answer = "10.1.1.11";
+                enabled = true;
               };
               shodan = subdomain: {
                 domain = "${subdomain}.${secrets.domains.general}";
                 answer = secrets.hosts.shodan.tailscale-address;
+                enabled = true;
               };
               guiltyspark = subdomain: {
                 domain = "${subdomain}.${secrets.domains.parents}";
                 answer = "192.168.10.20";
+                enabled = true;
               };
               internalHost = hostName: answer: {
                 inherit answer;
                 domain = "${hostName}.${config.networking.domain}";
+                enabled = true;
               };
               externalHost = hostName: {
                 domain = "${hostName}.${config.networking.domain}";
                 answer = secrets.hosts.${hostName}.ipv4-address;
+                enabled = true;
               };
             in
             [
@@ -192,6 +197,7 @@
           {
             domain = "dalaran.${config.networking.domain}";
             answer = "10.1.1.11";
+            enabled = true;
           }
         ];
       };
@@ -226,14 +232,17 @@
           {
             domain = "ironforge.${config.networking.domain}";
             answer = "192.168.10.10";
+            enabled = true;
           }
           {
             domain = secrets.domains.parents;
             answer = "192.168.10.20";
+            enabled = true;
           }
           {
             domain = "*.${secrets.domains.parents}";
             answer = "192.168.10.20";
+            enabled = true;
           }
         ];
         user_rules =
