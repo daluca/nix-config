@@ -4,12 +4,13 @@
       enable = true;
       settings = {
         nextcloud_login.enabled = true;
+        http.bind = "127.0.0.1:4000";
       };
     };
 
     services.nginx.virtualHosts."rustical.${secrets.domains.general}" = {
-      locations."/" = with config.services.rustical.settings.http; {
-        proxyPass = "http://${host}:${toString port}";
+      locations."/" = {
+        proxyPass = "http://${config.services.rustical.settings.http.bind}";
       };
     };
 

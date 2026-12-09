@@ -4,8 +4,6 @@
   flake.nixosModules.tailscale =
     {
       config,
-      lib,
-      pkgs,
       secrets,
       ...
     }:
@@ -36,17 +34,6 @@
       systemd.services.tailscaled.serviceConfig.Environment = [
         "TS_DEBUG_FIREWALL_MODE=nftables"
       ];
-
-      services.networkd-dispatcher.enable = true;
-
-      services.networkd-dispatcher = {
-        rules."50-tailscale-optimisations" = {
-          onState = [ "routable" ];
-          script = /* bash */ ''
-            ${lib.getExe pkgs.ethtool} --features ${config.host.network.interface} rx-udp-gro-forwarding on rx-gro-list off
-          '';
-        };
-      };
 
       assertions = [
         {

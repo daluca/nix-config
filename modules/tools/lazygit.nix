@@ -12,7 +12,7 @@
         settings = {
           disableStartupPopups = true;
           confirmOnQuit = true;
-          gui.useHunkModeInStagingView = true;
+          useHunkModeInDiffView = true;
         };
       };
 

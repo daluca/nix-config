@@ -120,8 +120,8 @@
             };
           remotes.origin.auto-track-created-bookmarks = "*";
           remotes.upstream.auto-track-bookmarks = "regex:main|master";
+          revsets.git-sign-on-push = "~signed() & mine()";
           git = {
-            sign-on-push = true;
             executable-path = lib.getExe config.programs.git.package;
           };
           "--scope" = [

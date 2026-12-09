@@ -42,9 +42,6 @@
 
     deploy.ipv4-address = "192.168.10.20";
 
-    # TODO: Remove in 26.11 as it will be the new default
-    boot.zfs.forceImportRoot = false;
-
     networking = {
       hostName = "guiltyspark";
       hostId = "5c9bd4a2";
