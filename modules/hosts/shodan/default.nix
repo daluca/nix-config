@@ -298,6 +298,7 @@
             "uid=995"
             "gid=993"
             "mode=0700"
+            "noswap"
           ];
         };
         "/var/lib/tunarr/streams" = {
@@ -307,6 +308,7 @@
             "uid=991"
             "gid=990"
             "mode=0700"
+            "noswap"
           ];
         };
       };
