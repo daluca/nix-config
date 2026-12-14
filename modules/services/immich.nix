@@ -1,4 +1,17 @@
 {
+  flake.overlays.immich = _final: prev: {
+    # NOTE: Remove once upstream fix has been merged
+    # https://github.com/NixOS/nixpkgs/issues/599382
+    # Work-around is to remove checks on pillow-jxl-plugin python package
+    pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+      (_finalPython: prevPython: {
+        pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs {
+          doCheck = false;
+        };
+      })
+    ];
+  };
+
   flake.nixosModules.immich = { config, secrets, ... }: {
     services.immich = {
       enable = true;
