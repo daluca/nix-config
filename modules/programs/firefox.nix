@@ -7,11 +7,11 @@
       packages = with inputs'.nur.legacyPackages.repos.rycee.firefox-addons; {
         nogon = buildFirefoxXpiAddon rec {
           pname = "nogon-extension";
-          version = "0.28.0";
+          version = "0.34.0";
 
           addonId = "{f0bda7ce-0cda-42dc-9ea8-126b20fed280}";
-          url = "https://addons.mozilla.org/firefox/downloads/file/4934117/nogon-${version}.xpi";
-          sha256 = "sha256-PIXN+9Mt0AsKWUU6WgFa127UsOonB5y62hrtkuSesOM=";
+          url = "https://addons.mozilla.org/firefox/downloads/file/5267086/nogon-${version}.xpi";
+          sha256 = "sha256-yqPEfG2tZHjcPmr+uv70s1GEvJ65OdwXrF2gyHljFtM=";
 
           meta = with lib; {
             homepage = "https://github.com/asciimoo/nogon";
@@ -210,7 +210,7 @@
               ];
               icon = pkgs.fetchurl {
                 url = "https://raw.githubusercontent.com/asciimoo/nogon/refs/heads/master/webui/ext/assets/logo.png";
-                hash = "sha256-IbSU/VtlY++bmrzPbDS8esh+3HTvYb56FhgK2WxGgHY=";
+                hash = "sha256-nL+pqFWhT8VTpLsQYnhE7w2TYVm8dpIPtZs6gJkrJ6c=";
               };
               definedAliases = [
                 "@nogon"
