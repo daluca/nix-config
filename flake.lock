@@ -952,11 +952,11 @@
         "treefmt": "treefmt"
       },
       "locked": {
-        "lastModified": 1797076035,
-        "narHash": "sha256-hTqhpctysEzM5rNcP+xAOPnjWFeQXQ57uFz/JnMQikw=",
+        "lastModified": 1797275388,
+        "narHash": "sha256-8+gV25scgpOrmOJP+h/SJeEJjrMBFWvOBTXtLENrQyY=",
         "owner": "daluca",
         "repo": "proton-ge-overlay",
-        "rev": "28e473459bfd67619d99230e09fc88397fda5f55",
+        "rev": "c6bcfccbd53e37693e4d6a9d05d85ade4513242b",
         "type": "github"
       },
       "original": {

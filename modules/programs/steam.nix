@@ -34,18 +34,10 @@
       localNetworkGameTransfers.openFirewall = true;
       extraCompatPackages = with pkgs; [
         GE-Proton11
+        GE-Proton11-18
+        GE-Proton11-17
+        GE-Proton11-16
         GE-Proton11-12
-        GE-Proton11-11
-        GE-Proton11-10
-        GE-Proton11-9
-        GE-Proton11-8
-        GE-Proton11-7
-        GE-Proton11-6
-        GE-Proton11-5
-        GE-Proton11-4
-        GE-Proton11-3
-        GE-Proton11-2
-        GE-Proton11-1
         GE-Proton10
         GE-Proton9
         GE-Proton8
