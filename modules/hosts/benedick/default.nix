@@ -25,6 +25,7 @@
         nixos-hardware.nixosModules.common-pc-ssd
         desktop
         diskoConfigurations.benedick
+        gaming
         keychron
         logitech
         nix-monitored
@@ -209,7 +210,6 @@
         neovim
         zenBrowser
         vscodium
-        games
         autostart
         heliumBrowser
         yazi
