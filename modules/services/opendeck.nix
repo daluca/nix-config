@@ -30,7 +30,7 @@
 
     programs.opendeck.enable = true;
 
-    home-manager.users.daluca.imports = with self.homeModules; [
+    home-manager.sharedModules = with self.homeModules; [
       opendeck
     ];
   };

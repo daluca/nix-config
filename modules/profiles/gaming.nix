@@ -4,7 +4,7 @@
   flake.nixosModules.gaming = { pkgs, ... }: {
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    home-manager.users.daluca.imports = with self.homeModules; [
+    home-manager.sharedModules = with self.homeModules; [
       games
     ];
   };

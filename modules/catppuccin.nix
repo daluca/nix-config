@@ -12,7 +12,7 @@
       flavor = "mocha";
     };
 
-    home-manager.users.daluca.imports = with self.homeModules; [
+    home-manager.sharedModules = with self.homeModules; [
       catppuccin
     ];
   };

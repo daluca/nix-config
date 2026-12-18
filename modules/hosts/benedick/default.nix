@@ -47,7 +47,7 @@
         niri
       ];
 
-    home-manager.users.daluca.imports = with self.homeModules; [
+    home-manager.sharedModules = with self.homeModules; [
       benedick
     ];
 

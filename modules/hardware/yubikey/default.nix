@@ -2,7 +2,7 @@
 
 {
   flake.nixosModules.yubikey = { pkgs, lib, ... }: {
-    home-manager.users.daluca.imports = with inputs.self.homeModules; [
+    home-manager.sharedModules = with inputs.self.homeModules; [
       yubikey
     ];
 
