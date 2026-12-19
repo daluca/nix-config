@@ -221,7 +221,6 @@
         heliumBrowser
         heroic
         jujutsu
-        kubernetes
         neovim
         lazygit
         lazyssh

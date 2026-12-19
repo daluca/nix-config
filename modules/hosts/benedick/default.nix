@@ -219,7 +219,6 @@
         mpv
         feishin
         nushell
-        kubernetes
         proton-vpn
         thunderbird
         intiface-central

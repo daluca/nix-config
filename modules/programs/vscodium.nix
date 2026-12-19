@@ -90,7 +90,6 @@
       vscodiumExtensions-evenBetterToml
       vscodiumExtensions-rustAnalyzer
       vscodiumExtensions-jsonnet
-      vscodiumExtensions-helm
       vscodiumExtensions-todoHighlight
       vscodiumExtensions-tinymist
       vscodiumExtensions-ansible
@@ -262,20 +261,6 @@
       extensions = with pkgs.open-vsx; [
         grafana.vscode-jsonnet
       ];
-    };
-  };
-
-  flake.homeModules.vscodiumExtensions-helm = { lib, pkgs, ... }: {
-    programs.vscodium.profiles.default = {
-      extensions = with pkgs.open-vsx; [
-        helm-ls.helm-ls
-        ms-kubernetes-tools.vscode-kubernetes-tools
-        redhat.vscode-yaml
-      ];
-      userSettings = {
-        "helm-ls.path" = lib.getExe pkgs.helm-ls;
-        "redhat.telemetry.enabled" = false;
-      };
     };
   };
 
