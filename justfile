@@ -94,4 +94,4 @@ plan:
 # initialise opentofu
 [group("terraform")]
 init:
-    nix run .#cloud.init
+    secretspec run -- nix run .#cloud.init -- -upgrade
