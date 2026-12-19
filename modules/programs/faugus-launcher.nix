@@ -1,5 +1,5 @@
 {
-  flake.homeModules.faugusLauncher = { pkgs, ... }: {
+  flake.homeModules.faugus-launcher = { pkgs, ... }: {
     home.packages = with pkgs; [
       faugus-launcher
     ];

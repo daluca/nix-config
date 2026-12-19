@@ -13,7 +13,7 @@
       mangohud
       heroic
       itch
-      faugusLauncher
+      faugus-launcher
     ];
   };
 }
