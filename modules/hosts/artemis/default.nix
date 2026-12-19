@@ -29,7 +29,6 @@
         impermanence
         fonts
         fwupd
-        steam
         distributed-builds
         yubikey
         tailscale
@@ -212,7 +211,6 @@
         development
         discord
         doctl
-        faugusLauncher
         feishin
         anki
         firefox
@@ -222,7 +220,6 @@
         gnupg
         heliumBrowser
         heroic
-        itch
         jujutsu
         kubernetes
         neovim

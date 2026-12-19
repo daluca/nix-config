@@ -37,7 +37,6 @@
         distributed-builds
         firewall
         fwupd
-        steam
         gnome
         impermanence
         gsconnect
@@ -200,13 +199,11 @@
     {
       imports = with self.homeModules; [
         development
-        faugusLauncher
         ghostty
         git
         gnupg
         jujutsu
         libreoffice
-        mangohud
         neovim
         zenBrowser
         vscodium
@@ -214,8 +211,6 @@
         heliumBrowser
         yazi
         lazygit
-        heroic
-        itch
         doctl
         bitwarden
         discord
