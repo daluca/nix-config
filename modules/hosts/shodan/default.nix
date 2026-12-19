@@ -46,7 +46,7 @@
         "germany"
       ];
 
-      deploy.ipv4-address = "10.47.242.113";
+      deploy.ipv4-address = "100.64.161.75";
 
       boot.loader.grub.default = lib.mkForce "0";
 

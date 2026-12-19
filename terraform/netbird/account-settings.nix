@@ -11,7 +11,7 @@
       days = 24 * 60 * 60;
     in
     {
-      network_range = "10.47.0.0/16";
+      network_range = "100.64.0.0/16";
       peer_login_expiration_enabled = true;
       peer_login_expiration = 7 * days;
       user_approval_required = false;

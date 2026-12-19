@@ -46,7 +46,7 @@
       "germany"
     ];
 
-    deploy.ipv4-address = "10.47.145.83";
+    deploy.ipv4-address = "100.64.41.175";
 
     networking.hostName = "delta";
 

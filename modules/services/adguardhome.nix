@@ -119,7 +119,7 @@
               };
               shodan = subdomain: {
                 domain = "${subdomain}.${secrets.domains.general}";
-                answer = "10.47.242.113";
+                answer = "100.64.161.75";
                 enabled = true;
               };
               guiltyspark = subdomain: {
