@@ -18,7 +18,6 @@
       dig
       tree
       entr
-      toml-cli # TODO: Can likely be removed
     ];
   };
 }
