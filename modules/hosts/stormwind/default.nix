@@ -18,7 +18,6 @@
       raspberry-pi-4
       raspberry-pi-4-poe-hat
       adguardhome-netherlands
-      tailscale-server
     ];
 
     sops.defaultSopsFile = ./stormwind.sops.yaml;
@@ -32,11 +31,6 @@
     networking.localCommands = /* bash */ ''
       ip rule add to 10.1.0.0/16 priority 2500 lookup main || true
     '';
-
-    services.tailscale.extraUpFlags = [
-      "--advertise-routes=10.1.0.0/16"
-      "--hostname=the-netherlands"
-    ];
 
     networking.hostName = "stormwind";
 

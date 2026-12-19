@@ -1,7 +1,7 @@
 { self, ... }:
 
 {
-  flake.nixosModules.server = { lib, ... }: {
+  flake.nixosModules.server = {
     imports = with self.nixosModules; [
       base
       ssh-server
@@ -12,7 +12,6 @@
     time.timeZone = "UTC";
 
     services.netbird.useRoutingFeatures = "server";
-    services.tailscale.useRoutingFeatures = lib.mkForce "none";
 
     deploy.tags = [
       "server"

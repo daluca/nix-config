@@ -31,7 +31,6 @@
           diskoConfigurations.shodan
           hetzner-online-intel
           media-server
-          tailscale-server
           impermanence-grub
           remote-unlocking
           grub
@@ -318,10 +317,9 @@
   flake.nixosModules.ssh = { config, secrets, ... }: {
     programs.ssh.knownHosts = rec {
       shodan = {
-        extraHostNames = with secrets.hosts.shodan; [
+        extraHostNames = [
           "shodan.${config.networking.domain}"
-          ipv4-address
-          tailscale-address
+          secrets.hosts.shodan.ipv4-address
         ];
         publicKeyFile = ./keys/ssh_host_ed25519_key.pub;
       };

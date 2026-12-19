@@ -24,7 +24,6 @@
         diskoConfigurations.hetzner-cloud
         remote-unlocking-dhcp
         impermanence-grub
-        tailscale-server
         netbird-server
         nginx
         atticd
@@ -36,10 +35,6 @@
     networking.localCommands = /* bash */ ''
       ip rule add to 10.2.1.0/24 priority 2500 lookup main || true
     '';
-
-    services.tailscale.extraUpFlags = [
-      "--advertise-routes=10.2.1.0/24"
-    ];
 
     sops.defaultSopsFile = ./delta.sops.yaml;
 

@@ -42,7 +42,6 @@
         gsconnect
         opendeck
         devices-audioTechnicaATHM50xBT2
-        tailscale-client
         niri
       ];
 

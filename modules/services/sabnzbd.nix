@@ -45,16 +45,11 @@
             download_dir = "/storage/usenet/incomplete";
             local_ranges = "100.64.0.0/24";
             inet_exposure = 4;
-            host_whitelist =
-              let
-                tailscale = host: secrets.hosts.${host}.tailscale-address;
-              in
-              lib.concatStringsSep "," [
-                "sabnzbd.${secrets.domains.primary}"
-                "localhost"
-                "127.0.0.1"
-                (tailscale config.networking.hostName)
-              ];
+            host_whitelist = lib.concatStringsSep "," [
+              "sabnzbd.${secrets.domains.primary}"
+              "localhost"
+              "127.0.0.1"
+            ];
           };
           categories = {
             movies.dir = "movies";

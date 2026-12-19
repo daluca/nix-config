@@ -16,7 +16,6 @@
   flake.nixosModules.ironforge = {
     imports = with self.nixosModules; [
       raspberry-pi-4
-      tailscale-server
       adguardhome-new-zealand
     ];
 
@@ -30,11 +29,6 @@
 
     services.getty.autologinUser = "daluca";
 
-    services.tailscale.extraUpFlags = [
-      "--advertise-routes=192.168.10.0/24"
-      "--hostname=new-zealand"
-    ];
-
     networking.localCommands = /* bash */ ''
       ip rule add to 192.168.10.0/24 priority 2500 lookup main || true
     '';
@@ -44,13 +38,12 @@
     system.stateVersion = "26.11";
   };
 
-  flake.nixosModules.ssh = { config, secrets, ... }: {
+  flake.nixosModules.ssh = { config, ... }: {
     programs.ssh.knownHosts = rec {
       ironforge = {
         extraHostNames = [
           "ironforge.${config.networking.domain}"
           "192.168.10.10"
-          secrets.hosts.ironforge.tailscale-address
         ];
         publicKeyFile = ./keys/ssh_host_ed25519_key.pub;
       };

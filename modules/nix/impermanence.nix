@@ -24,10 +24,6 @@
           "/var/lib/systemd/timers"
           # TODO: Optionals which should be moved to their own modules
           "/var/lib/bluetooth"
-          {
-            directory = "/var/lib/tailscale";
-            mode = "0700";
-          }
         ];
         files = [
           "/etc/machine-id"

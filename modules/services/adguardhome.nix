@@ -119,7 +119,7 @@
               };
               shodan = subdomain: {
                 domain = "${subdomain}.${secrets.domains.general}";
-                answer = secrets.hosts.shodan.tailscale-address;
+                answer = "10.47.242.113";
                 enabled = true;
               };
               guiltyspark = subdomain: {

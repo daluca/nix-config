@@ -31,7 +31,6 @@
         fwupd
         distributed-builds
         yubikey
-        tailscale
         firewall
         auto-cpufreq
         thinkfan
