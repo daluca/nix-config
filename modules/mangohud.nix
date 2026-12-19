@@ -18,7 +18,7 @@
       mangohud
     ];
 
-    # NOTE: catppuccin completely overwrite mangohud config
+    # NOTE: catppuccin completely overwrites mangohud config
     # No current work arounds
     # https://github.com/catppuccin/nix/issues/999
     catppuccin.mangohud.enable = false;
