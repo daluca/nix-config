@@ -39,8 +39,15 @@ boot:
 
 # deploy on remote host
 [group("hosts")]
-deploy host:
-    deploy --skip-checks .#{{ host }}
+deploy host="all":
+    #!/usr/bin/env bash
+    if [[ {{ host }} == "all" ]]; then
+      set -x
+      deploy --skip-checks --rollback-succeeded false
+    else
+      set -x
+      deploy --skip-checks .#{{ host }}
+    fi
 
 # test on remote host
 [group("hosts")]
