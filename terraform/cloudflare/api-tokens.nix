@@ -5,6 +5,10 @@ let
     domain = secrets.domains.general;
     zone_id = "d05e5c424280a2487da182227416054a";
   };
+  secondary = {
+    domain = secrets.domains.parents;
+    zone_id = "3f430919cbd93b622966d4ae31e3c207";
+  };
   api-tokens = {
     bravo = {
       inherit (primary) domain zone_id;
@@ -19,7 +23,7 @@ let
       id = "e86569a1513e4e1d15d60e14f1062dcf";
     };
     unifi = {
-      inherit (primary) domain zone_id;
+      inherit (secondary) domain zone_id;
       id = "6297cc058bfab24488161438dab5b0fe";
     };
     shodan = {
