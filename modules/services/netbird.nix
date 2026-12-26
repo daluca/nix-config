@@ -138,6 +138,15 @@
       };
     };
 
+    xdg.configFile."netbird/ui-preferences.json".text = builtins.toJSON {
+      language = "en";
+      viewMode = "default";
+      theme = "system";
+      onboardingCompleted = true;
+      autostartInitialized = true;
+      keepConnectedOnQuit = false;
+    };
+
     programs.noctalia.settings = {
       notification.filter_order = [ "hide-netbird-update" ];
       notification.filter.hide-netbird-update = {
