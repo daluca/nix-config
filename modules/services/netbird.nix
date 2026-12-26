@@ -137,6 +137,17 @@
         WantedBy = [ "graphical-session.target" ];
       };
     };
+
+    programs.noctalia.settings = {
+      notification.filter_order = [ "hide-netbird-update" ];
+      notification.filter.hide-netbird-update = {
+        match = "netbird";
+        match_content = "NetBird update available";
+        show_toast = false;
+        play_sound = false;
+        save_history = false;
+      };
+    };
   };
 
   flake.nixosModules.netbird-server =
